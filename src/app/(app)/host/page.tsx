@@ -7,10 +7,10 @@ import {
   useDinnerAction, useHostBookings, useHostProfile, useMenuAction, useMyDinners, useMyMenus, useReorderMenu, useSaveHostProfile,
   type Menu,
 } from "@/features/host/api";
+import { HostGate } from "./host-gate";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDinnerDateTime, formatMoneyMinor } from "@/lib/format";
 import { parseProblem } from "@/lib/api/problem";
@@ -19,6 +19,10 @@ import { messageForError } from "@/lib/api/errors";
 const tabs = ["Dinners", "Bookings", "Menus", "Profile"] as const;
 
 export default function HostDashboardPage() {
+  return <HostGate><HostDashboard /></HostGate>;
+}
+
+function HostDashboard() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Dinners");
   return (
     <main className="container-content py-10">
@@ -134,32 +138,32 @@ function DinnerWizard({ menus, onCreate, onCancel, loading }: { menus: Menu[]; o
           </label>
         ) : null}
         {step === 1 ? (<>
-          <Field label="Title"><input value={title} onChange={(e)=>setTitle(e.target.value)} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-          <Field label="Description"><Textarea value={description} onChange={(e)=>setDescription(e.target.value)} /></Field>
+          <label className="block"><span className="type-footnote text-text-secondary">Title</span><input value={title} onChange={(e)=>setTitle(e.target.value)} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+          <label className="block"><span className="type-footnote text-text-secondary">Description</span><div className="mt-2"><Textarea value={description} onChange={(e)=>setDescription(e.target.value)} /></div></label>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Field label="Date"><input type="date" value={date} onChange={(e)=>setDate(e.target.value)} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-            <Field label="Start time"><input type="time" value={time} onChange={(e)=>setTime(e.target.value)} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-            <Field label="Duration (minutes)"><input type="number" min={30} value={duration} onChange={(e)=>setDuration(Number(e.target.value))} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
+            <label className="block"><span className="type-footnote text-text-secondary">Date</span><input type="date" value={date} onChange={(e)=>setDate(e.target.value)} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+            <label className="block"><span className="type-footnote text-text-secondary">Start time</span><input type="time" value={time} onChange={(e)=>setTime(e.target.value)} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+            <label className="block"><span className="type-footnote text-text-secondary">Duration (minutes)</span><input type="number" min={30} value={duration} onChange={(e)=>setDuration(Number(e.target.value))} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
           </div>
           <p className="type-footnote text-text-secondary">Timezone: {tz}. Booking closes 6 hours before start (editable later via API).</p>
         </>) : null}
         {step === 2 ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Total seats"><input type="number" min={1} value={totalSlots} onChange={(e)=>setTotalSlots(Number(e.target.value))} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-            <Field label="Price per seat (INR)"><input type="number" min={0} value={price} onChange={(e)=>setPrice(Number(e.target.value))} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-            <Field label="Min seats per booking"><input type="number" min={1} value={minSlots} onChange={(e)=>setMinSlots(Number(e.target.value))} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-            <Field label="Max seats per booking"><input type="number" min={1} value={maxSlots} onChange={(e)=>setMaxSlots(Number(e.target.value))} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
+            <label className="block"><span className="type-footnote text-text-secondary">Total seats</span><input type="number" min={1} value={totalSlots} onChange={(e)=>setTotalSlots(Number(e.target.value))} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+            <label className="block"><span className="type-footnote text-text-secondary">Price per seat (INR)</span><input type="number" min={0} value={price} onChange={(e)=>setPrice(Number(e.target.value))} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+            <label className="block"><span className="type-footnote text-text-secondary">Min seats per booking</span><input type="number" min={1} value={minSlots} onChange={(e)=>setMinSlots(Number(e.target.value))} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+            <label className="block"><span className="type-footnote text-text-secondary">Max seats per booking</span><input type="number" min={1} value={maxSlots} onChange={(e)=>setMaxSlots(Number(e.target.value))} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
           </div>
         ) : null}
         {step === 3 ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Booking mode">
-              <select value={mode} onChange={(e)=>setMode(e.target.value as "INSTANT"|"REQUIRES_APPROVAL")} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3"><option value="INSTANT">Instant</option><option value="REQUIRES_APPROVAL">Request to book</option></select>
-            </Field>
-            <Field label="Cancellation policy">
-              <select value={cancelPolicy} onChange={(e)=>setCancelPolicy(e.target.value as "FLEXIBLE"|"MODERATE"|"STRICT")} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3"><option value="FLEXIBLE">Flexible</option><option value="MODERATE">Moderate</option><option value="STRICT">Strict</option></select>
-            </Field>
-            <Field label="Free cancellation hours before start"><input type="number" min={0} value={freeHours} onChange={(e)=>setFreeHours(Number(e.target.value))} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
+            <label className="block"><span className="type-footnote text-text-secondary">Booking mode</span>
+              <select value={mode} onChange={(e)=>setMode(e.target.value as "INSTANT"|"REQUIRES_APPROVAL")} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3"><option value="INSTANT">Instant</option><option value="REQUIRES_APPROVAL">Request to book</option></select>
+            </label>
+            <label className="block"><span className="type-footnote text-text-secondary">Cancellation policy</span>
+              <select value={cancelPolicy} onChange={(e)=>setCancelPolicy(e.target.value as "FLEXIBLE"|"MODERATE"|"STRICT")} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3"><option value="FLEXIBLE">Flexible</option><option value="MODERATE">Moderate</option><option value="STRICT">Strict</option></select>
+            </label>
+            <label className="block"><span className="type-footnote text-text-secondary">Free cancellation hours before start</span><input type="number" min={0} value={freeHours} onChange={(e)=>setFreeHours(Number(e.target.value))} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
           </div>
         ) : null}
         {step === 4 ? (
@@ -312,38 +316,38 @@ function ProfileTab() {
   const { session } = useSession();
   const { data: profile, isLoading } = useHostProfile();
   const save = useSaveHostProfile();
-  const [displayName, setDisplayName] = useState("");
-  const [bio, setBio] = useState("");
-  const [cuisines, setCuisines] = useState("");
-  const [languages, setLanguages] = useState("");
-  const [city, setCity] = useState("");
-  const [countryCode, setCountryCode] = useState("IN");
-  const [msg, setMsg] = useState<string | null>(null);
-  const [hydratedFor, setHydratedFor] = useState<string | null>(null);
-
-  if (profile && hydratedFor !== (profile.hostId ?? "me")) {
-    setDisplayName(profile.displayName ?? ""); setBio(profile.bio ?? ""); setCuisines((profile.cuisines ?? []).join(", "));
-    setLanguages((profile.languages ?? []).join(", ")); setCity(profile.homeBase?.city ?? ""); setCountryCode(profile.homeBase?.countryCode ?? "IN"); setHydratedFor(profile.hostId ?? "me");
-  }
 
   return (
     <div className="max-w-2xl rounded-[var(--r-xl)] border border-separator bg-surface p-6">
       <h2 className="type-title-3 text-text">Host profile</h2>
       <p className="type-body text-text-secondary mt-2">This is shown to guests. {session?.user.email}</p>
       {isLoading ? <div className="mt-6 space-y-3"><Skeleton className="h-12" /><Skeleton className="h-24" /></div> : (
-        <div className="mt-6 space-y-4">
-          <Field label="Display name"><input value={displayName} onChange={(e)=>setDisplayName(e.target.value)} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-          <Field label="Bio"><Textarea value={bio} onChange={(e)=>setBio(e.target.value)} /></Field>
-          <Field label="Cuisines (comma separated)"><input value={cuisines} onChange={(e)=>setCuisines(e.target.value)} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-          <Field label="Languages (comma separated)"><input value={languages} onChange={(e)=>setLanguages(e.target.value)} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="City"><input value={city} onChange={(e)=>setCity(e.target.value)} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-            <Field label="Country code"><input value={countryCode} onChange={(e)=>setCountryCode(e.target.value.toUpperCase())} className="min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></Field>
-          </div>
-          {msg ? <p className="type-subhead text-success">{msg}</p> : null}
-          <Button loading={save.isPending} onClick={async ()=>{ await save.mutateAsync({ displayName, bio, cuisines: cuisines.split(",").map(s=>s.trim()).filter(Boolean), languages: languages.split(",").map(s=>s.trim()).filter(Boolean), homeBase: city ? { city, countryCode } : undefined }); setMsg("Profile saved."); }}>Save profile</Button>
-        </div>
+        <ProfileForm key={profile?.hostId ?? "new"} profile={profile} saving={save.isPending} onSave={async (body) => { await save.mutateAsync(body); }} />
       )}
+    </div>
+  );
+}
+
+function ProfileForm({ profile, saving, onSave }: { profile: { displayName?: string; bio?: string; cuisines?: string[]; languages?: string[]; homeBase?: { city?: string; countryCode?: string } } | null | undefined; saving: boolean; onSave: (body: { displayName?: string; bio?: string; cuisines?: string[]; languages?: string[]; homeBase?: { city: string; countryCode: string } }) => Promise<void> }) {
+  const [displayName, setDisplayName] = useState(profile?.displayName ?? "");
+  const [bio, setBio] = useState(profile?.bio ?? "");
+  const [cuisines, setCuisines] = useState((profile?.cuisines ?? []).join(", "));
+  const [languages, setLanguages] = useState((profile?.languages ?? []).join(", "));
+  const [city, setCity] = useState(profile?.homeBase?.city ?? "");
+  const [countryCode, setCountryCode] = useState(profile?.homeBase?.countryCode ?? "IN");
+  const [msg, setMsg] = useState<string | null>(null);
+  return (
+    <div className="mt-6 space-y-4">
+      <label className="block"><span className="type-footnote text-text-secondary">Display name</span><input value={displayName} onChange={(e)=>setDisplayName(e.target.value)} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+      <label className="block"><span className="type-footnote text-text-secondary">Bio</span><div className="mt-2"><Textarea value={bio} onChange={(e)=>setBio(e.target.value)} /></div></label>
+      <label className="block"><span className="type-footnote text-text-secondary">Cuisines (comma separated)</span><input value={cuisines} onChange={(e)=>setCuisines(e.target.value)} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+      <label className="block"><span className="type-footnote text-text-secondary">Languages (comma separated)</span><input value={languages} onChange={(e)=>setLanguages(e.target.value)} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block"><span className="type-footnote text-text-secondary">City</span><input value={city} onChange={(e)=>setCity(e.target.value)} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+        <label className="block"><span className="type-footnote text-text-secondary">Country code</span><input value={countryCode} onChange={(e)=>setCountryCode(e.target.value.toUpperCase())} className="mt-2 min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3" /></label>
+      </div>
+      {msg ? <p className="type-subhead text-success">{msg}</p> : null}
+      <Button loading={saving} onClick={async ()=>{ await onSave({ displayName, bio, cuisines: cuisines.split(",").map(s=>s.trim()).filter(Boolean), languages: languages.split(",").map(s=>s.trim()).filter(Boolean), homeBase: city ? { city, countryCode } : undefined }); setMsg("Profile saved."); }}>Save profile</Button>
     </div>
   );
 }
