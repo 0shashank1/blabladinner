@@ -10,3 +10,8 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - **Search/filter schema details:** The designed search operation exists, but exact query param names for some filters (dietary/cuisine/minRating/sort cursor shape) must be confirmed against generated schema during M2. UI will follow generated OpenAPI types.
 - **Quote endpoint identity:** Brief references "quote operation" for price breakdown; exact operationId/shape will be taken from generated schema during M3. If absent, UI will show a clear "Price breakdown unavailable" state and record gap.
 - **Review edit window:** OpenAPI must confirm whether review editing is supported within 48h. UI will only show editable state when API supports it.
+
+## M1 auth/shell
+- **Refresh proxy limitation (live API):** OpenAPI refresh requires `Authorization: Bearer <token>` plus refresh token body. The frontend stores tokens in httpOnly cookies and proxies refresh server-side, but if the access token cookie is missing/expired the proxy cannot refresh and users must log in again. A backend cookie/session refresh endpoint would remove this limitation.
+- **No current-user endpoint:** OpenAPI has no `/me` identity endpoint; session UI relies on auth response payload (id/email/roles) and local mode state.
+- **Host onboarding profile:** `become-a-host` grants HOST role via API but there is no host-profile onboarding form contract beyond profile endpoints; full onboarding flow is deferred.

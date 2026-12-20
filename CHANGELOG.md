@@ -16,3 +16,9 @@
 - Added `public/mockServiceWorker.js` via `msw init`.
 - Added base UI primitives: icon button, rating, UI index export.
 - Added Prettier config and env example tracking.
+
+## M1 Auth and shell
+- Added auth proxy route handlers for login/register/refresh/logout and host role grant; access token kept in-memory, refresh/access tokens stored in httpOnly cookies for server-side proxying (mock mode supported).
+- Added session provider/store, single-flight refresh client, and guarded app layout redirecting to `/login?next=...`.
+- Added shell: translucent sticky header, account menu, guest/host mode switch, theme toggle, mobile bottom tab bar.
+- Added `/login`, `/register`, `/bookings`, `/reviews`, `/account`, `/host`, `/become-a-host`, and placeholder `/search` routes.

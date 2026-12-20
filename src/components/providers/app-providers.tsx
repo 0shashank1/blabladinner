@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { useState, type ReactNode } from "react";
 import { ToastProvider } from "@/components/ui/toast";
 import { MockServiceWorker } from "@/components/providers/mock-service-worker";
+import { SessionProvider } from "@/components/providers/session-provider";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
@@ -25,7 +26,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <ToastProvider>
           <MockServiceWorker />
-          {children}
+          <SessionProvider>{children}</SessionProvider>
         </ToastProvider>
       </QueryClientProvider>
     </ThemeProvider>

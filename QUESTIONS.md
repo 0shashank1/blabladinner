@@ -11,3 +11,7 @@
 ## Designed endpoints
 - **Question:** Most product endpoints (discovery, booking, reviews, dinner/menu full lifecycle) are marked `x-implementation-status: designed` in OpenAPI and return 404 on the live API today.
 - **Default chosen:** Generate types from the full OpenAPI and build UI against the contract. Use MSW mocks (from examples/shapes) for local development so flows are runnable.
+
+## M1
+- **Question:** Live refresh endpoint requires bearer access token and refresh token. How should browser refresh work when access token is expired/missing?
+- **Default chosen:** Store access+refresh tokens in httpOnly cookies and proxy refresh from a Next.js route handler; if access token cookie is unavailable, clear session and require login.
