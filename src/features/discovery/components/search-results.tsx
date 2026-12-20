@@ -77,7 +77,7 @@ export function SearchResults() {
             <section className={mobileView === "map" ? "hidden lg:block" : "block"}>
               <div className="flex items-end justify-between gap-4 mb-6">
                 <div>
-                  <p className="type-subhead text-text-secondary">
+                  <p aria-live="polite" className="type-subhead text-text-secondary">
                     {isLoading ? "Finding dinners…" : `${count} ${count === 1 ? "dinner" : "dinners"} within ${filters.radiusKm} km`}
                   </p>
                 </div>

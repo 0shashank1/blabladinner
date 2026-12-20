@@ -1,5 +1,12 @@
 # Changelog
 
+## M8 Profile, admin, and polish
+- Added guest and host profile forms on `/account` using the live profile operations, plus a separate `/account/security` screen.
+- Added **Sign out everywhere**; password change and active session listing are documented as API gaps because no matching operations exist.
+- Added `/admin` with explicit-ID actions for suspend/reinstate, grant admin, verify/revoke host, and hide/restore review.
+- Added account/admin mock stores, proxy routes, MSW handlers, and React Query hooks for profile and admin flows.
+- Added skip link, aria-live search count, admin link in the account menu, axe e2e coverage, README, and Vercel deployment config.
+
 ## M0 Foundation (initialised)
 - Added design plan, API gaps, and questions docs.
 - Set up token-based design system (light/dark), Inter font, Tailwind v4 token mapping, and base UI primitives (button, chip, segmented control, stepper, skeleton, field, sheet, modal, toast).

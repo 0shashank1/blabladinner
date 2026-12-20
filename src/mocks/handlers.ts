@@ -13,7 +13,9 @@ import {
   upsertMenu,
 } from "./host-store";
 import { getBooking, listBookings, saveBooking } from "./booking-store";
-import { addReply, editReview, getReview, listMyReviewOpportunities, listReviews, ratingSummary, reportReview, submitReview } from "./review-store";
+import { addReply, editReview, getReview, listMyReviewOpportunities, listReviews, ratingSummary, reportReview, submitReview, hideReview, restoreReview } from "./review-store";
+import { getGuestProfile, normalizeGuestRequest, normalizeHostRequest, setGuestProfile } from "./profile-store";
+import { grantAdmin, reinstateUser, revokeHost, suspendUser, verifyHost } from "./admin-store";
 import type { components } from "@/lib/api/schema";
 
 type Menu = components["schemas"]["MenuResponseV1"];
@@ -245,6 +247,35 @@ export const handlers = [
   http.put("*/api/v1/hosts/me/profile", async ({ request }) => {
     const body = record(await request.json().catch(() => ({})));
     return HttpResponse.json(setHostProfile({ ...defaultProfile(), ...body }));
+  }),
+
+  http.get("*/api/v1/me/guest-profile", () => HttpResponse.json(getGuestProfile())),
+  http.put("*/api/v1/me/guest-profile", async ({ request }) => {
+    const normalized = normalizeGuestRequest(await request.json().catch(() => ({})));
+    if ("error" in normalized) return problem(normalized.error.title, normalized.error.status);
+    const current = getGuestProfile();
+    return HttpResponse.json(setGuestProfile({ ...current, ...normalized.data, guestId: current.guestId, rating: current.rating, reliabilityStats: current.reliabilityStats }));
+  }),
+  http.get("*/api/v1/me/host-profile", () => HttpResponse.json(getHostProfile() ?? defaultProfile())),
+  http.put("*/api/v1/me/host-profile", async ({ request }) => {
+    const normalized = normalizeHostRequest(await request.json().catch(() => ({})));
+    if ("error" in normalized) return problem(normalized.error.title, normalized.error.status);
+    const current = getHostProfile() ?? defaultProfile();
+    return HttpResponse.json(setHostProfile({ ...current, ...normalized.data, hostId: current.hostId, rating: current.rating, verificationStatus: current.verificationStatus }));
+  }),
+
+  http.post("*/api/v1/admin/users/:id/suspend", async ({ params }) => HttpResponse.json(suspendUser(String(params.id)))),
+  http.post("*/api/v1/admin/users/:id/reinstate", ({ params }) => HttpResponse.json(reinstateUser(String(params.id)))),
+  http.post("*/api/v1/admin/users/:id/grant-admin", ({ params }) => HttpResponse.json(grantAdmin(String(params.id)))),
+  http.post("*/api/v1/admin/hosts/:id/verify", ({ params }) => HttpResponse.json(verifyHost(String(params.id)))),
+  http.post("*/api/v1/admin/hosts/:id/revoke", ({ params }) => HttpResponse.json(revokeHost(String(params.id)))),
+  http.post("*/api/v1/admin/reviews/:id/hide", ({ params }) => {
+    const res = hideReview(String(params.id));
+    return res ? HttpResponse.json(res) : problem("Review not found", 404);
+  }),
+  http.post("*/api/v1/admin/reviews/:id/restore", ({ params }) => {
+    const res = restoreReview(String(params.id));
+    return res ? HttpResponse.json(res) : problem("Review not found", 404);
   }),
 
   http.post("*/api/v1/dinners", async ({ request }) => {

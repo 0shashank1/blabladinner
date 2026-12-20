@@ -51,5 +51,28 @@ export default async function DinnerPage({ params, searchParams }: { params: Pro
   const initialSeats = sp.seats ? Number(sp.seats) : undefined;
   const { dinner, menu, host } = await loadDinner(dinnerId);
   if (!dinner) notFound();
-  return <DinnerDetail dinner={dinner} menu={menu} host={host} initialSeats={Number.isFinite(initialSeats) ? initialSeats : undefined} />;
+  const eventSchema = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: dinner.title ?? "Dinner",
+    description: dinner.description,
+    startDate: dinner.startAt,
+    endDate: dinner.endAt,
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: dinner.publicArea?.locality ?? "Neighbourhood dinner",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: dinner.publicArea?.locality,
+        addressCountry: "IN",
+      },
+    },
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema).replace(/</g, "\\u003c") }} />
+      <DinnerDetail dinner={dinner} menu={menu} host={host} initialSeats={Number.isFinite(initialSeats) ? initialSeats : undefined} />
+    </>
+  );
 }

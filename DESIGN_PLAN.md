@@ -118,6 +118,21 @@ Food             ☆ ☆ ☆ ☆ ☆
 ```
 Reviewer-specific tabs matter here: a guest judges three separate parts of the evening, while a host judges one guest. Star labels sit next to the control instead of using colour, and the deadline stays visible in the sheet footer. This is not a generic star form: it maps the multi-party dinner contract into one compact sheet.
 
+### Account and admin
+```text
+Account                                                       Security
+Guest profile                                                 [Home city]
+  [Display name] [Country code]                                [Region]
+  [Home city]    [Region]                                     Dietary preferences: veg, Jain
+  [Bio]                                                        Allergies: sesame
+  [Dietary preferences] [Allergies]                            [Save guest profile]
+  [Save guest profile]                                        This session
+Host profile                                                  Signed out everywhere [Sign out everywhere]
+  [Display name] [Home city] [Languages] [Cuisines]
+Reviews from hosts
+```
+The profile split keeps identity separate from trust signals. Home base is city/region only, so no exact address leaks into public surfaces. Admin tools sit on a separate page with explicit IDs and reason fields; each action names the object it changes and confirms with a toast using the same word.
+
 ## Motion/material decisions
 - Translucent sticky header/tab bar with blur + hairline on scroll.
 - Bottom sheets on mobile for filters/booking/reviews; centered modal on desktop.

@@ -51,6 +51,13 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - **No-show timing:** The UI exposes **Record no-show** for confirmed bookings and lets the API decide whether the booking has started; no explicit eligibility field exists in `BookingResponse`.
 - **Public search for host-created dinners:** Local mocks synthesize `DinnerSearchResult` entries from published host dinners. Live discovery must return them from the backend; no separate publish-to-index operation exists.
 
+## M8 profile, admin, and polish
+- **Password change:** The brief lists password change, but `openapi.yaml` has no operation for it. `/account/security` explains that it isn’t available rather than inventing an endpoint.
+- **Session list:** There is no operation to list active sessions. The security page shows the current session only; **Sign out everywhere** uses the live `revokeSessionLive` operation with `all: true`.
+- **Profile photo:** Neither guest nor host profile schemas have a photo URL field, so the account forms do not offer one.
+- **Admin discovery:** Admin actions are live, but there is no admin list operation for users or reviews. `/admin` asks for an explicit ID and optional reason.
+- **Host verification state:** Local mocks mirror verification status into the host profile; live clients rely on the backend to keep profile and verification state consistent.
+
 ## M7 reviews and ratings
 - **Designed review endpoints:** All review opportunity, review, reply, report, and rating endpoints are marked `x-implementation-status: designed`; local mock/proxy routes keep the flows runnable, but the live backend may return 404.
 - **Review opportunities:** `ReviewOpportunity` has no dinner title, guest identity, or explicit reviewer filter. Local mocks derive slots from completed bookings and session identities; live clients must rely on the backend to return only the current user's slots.

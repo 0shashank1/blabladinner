@@ -26,6 +26,14 @@
 - **Question:** Should a published host-created dinner appear immediately in discovery?
 - **Default chosen:** Yes. Local mocks add it to discovery results from `publicArea`; live behaviour depends on backend indexing.
 
+## M8
+- **Question:** How should password change and active sessions appear without matching API operations?
+- **Default chosen:** Show the current session and **Sign out everywhere**. Display an explicit unavailable note for password change and session listing.
+- **Question:** How should admin users find IDs without an admin list operation?
+- **Default chosen:** Provide action-specific ID fields on `/admin`. The API still validates IDs and role permissions.
+- **Question:** What is the accessibility release bar?
+- **Default chosen:** Zero serious/critical axe violations on home, search, and dinner detail; keyboard skip link; visible focus; reduced-motion replacements. Lighthouse target is 90+ across Performance, Accessibility, Best Practices, and SEO.
+
 ## M7
 - **Question:** Which subjects should a guest review, and which should a host review?
 - **Default chosen:** Guests review Dinner, Host, and Menu in one sheet; hosts review the Guest. This follows the brief and `ReviewSubjectType`.

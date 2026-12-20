@@ -76,6 +76,7 @@ export function Header() {
                     <MenuLink href="/bookings" label="Bookings" />
                     <MenuLink href="/reviews" label="Reviews" />
                     {session.user.roles.includes("HOST") ? <MenuLink href="/host" label="Host dashboard" /> : <MenuLink href="/become-a-host" label="Become a host" />}
+                    {session.user.roles.includes("ADMIN") ? <MenuLink href="/admin" label="Admin tools" /> : null}
                     {session.user.roles.includes("HOST") ? (
                       <div className="px-3 py-2">
                         <div className="type-footnote text-text-secondary mb-2">Mode</div>

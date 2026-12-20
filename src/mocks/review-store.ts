@@ -177,6 +177,23 @@ export function reportReview(id: string, reason: string) {
   return { reviewId: id, reported: true };
 }
 
+export function hideReview(id: string, reason?: string): components["schemas"]["AdminReviewStatusResponse"] | null {
+  void reason;
+  const existing = store.get(id);
+  if (!existing) return null;
+  const updated: Review = { ...existing, status: "HIDDEN", version: (existing.version ?? 1) + 1 };
+  store.set(id, updated);
+  return { id, status: "HIDDEN" };
+}
+
+export function restoreReview(id: string): components["schemas"]["AdminReviewStatusResponse"] | null {
+  const existing = store.get(id);
+  if (!existing) return null;
+  const updated: Review = { ...existing, status: "PUBLISHED", version: (existing.version ?? 1) + 1 };
+  store.set(id, updated);
+  return { id, status: "PUBLISHED" };
+}
+
 export function ratingSummary(subjectType: ReviewSubjectType, subjectId: string): RatingSummary {
   const published = listReviews(subjectType, subjectId, "PUBLISHED");
   const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } as Record<1 | 2 | 3 | 4 | 5, number>;
