@@ -61,7 +61,7 @@ Exact venue addresses are never shown before booking confirmation. Prices come f
 
 ## Accessibility and quality
 
-Keyboard operation, visible focus rings, semantic landmarks, aria-live status updates, reduced-motion replacements, and a skip link are part of the UI baseline. `bun run e2e` runs axe-assisted checks on Chromium desktop and mobile emulation. Lighthouse targets are 90+ for Performance, Accessibility, Best Practices, and SEO on the home, search, and dinner detail pages.
+Keyboard operation, visible focus rings, semantic landmarks, aria-live status updates, reduced-motion replacements, and a skip link are part of the UI baseline. The theme toggle switches the document colour scheme so native form controls follow the active theme in both light and dark mode. `bun run e2e` runs axe-assisted checks on Chromium desktop and mobile emulation, including dark-mode routes and input states. Lighthouse targets are 90+ for Performance, Accessibility, Best Practices, and SEO on the home, search, and dinner detail pages.
 
 ## Deployment
 

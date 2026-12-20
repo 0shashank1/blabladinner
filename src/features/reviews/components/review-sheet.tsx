@@ -66,7 +66,7 @@ export function ReviewSheet({
                   role="tab"
                   aria-selected={activeTab}
                   onClick={() => setActiveId(slot.slotId ?? null)}
-                  className={`rounded-pill px-4 py-2 type-subhead font-medium ${activeTab ? "bg-text text-bg" : "bg-bg-subtle text-text"}`}
+                  className={`rounded-pill px-4 py-2 type-subhead font-medium ${activeTab ? "bg-surface-raised text-text shadow-[var(--shadow-1)] ring-1 ring-separator" : "bg-bg-subtle text-text"}`}
                 >
                   {subjectLabels[type]}
                   {slot.status === "COMPLETED" ? " ✓" : ""}

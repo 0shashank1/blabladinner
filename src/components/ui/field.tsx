@@ -24,7 +24,7 @@ export function Field({ label, hint, error, trailing, id, className = "", ...pro
           aria-invalid={!!error}
           className={[
             "min-h-12 w-full rounded-[var(--r-md)] bg-bg-subtle px-4 py-3 text-[1rem] leading-6 text-text placeholder:text-text-tertiary border border-transparent transition duration-[var(--dur-fast)]",
-            "focus:border-[color-mix(in_srgb,var(--link)_35%,var(--separator))] focus:bg-surface",
+            "focus:border-[color-mix(in_srgb,var(--link)_35%,var(--separator))] focus:bg-surface-raised",
             error ? "border-[color-mix(in_srgb,var(--danger)_40%,transparent)] bg-[color-mix(in_srgb,var(--danger)_4%,var(--bg-subtle))]" : "",
             trailing ? "pr-12" : "",
             className,

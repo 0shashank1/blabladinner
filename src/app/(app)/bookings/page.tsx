@@ -49,7 +49,7 @@ export default function BookingsPage() {
 
       <div className="mt-6 inline-flex rounded-pill bg-bg-subtle p-1 gap-1">
         {(["upcoming", "past"] as const).map((t) => (
-          <button key={t} type="button" onClick={() => setTab(t)} className={`rounded-pill px-4 py-2 type-subhead font-medium ${tab === t ? "bg-surface text-text shadow-[var(--shadow-1)]" : "text-text-secondary"}`}>
+          <button key={t} type="button" onClick={() => setTab(t)} className={`rounded-pill px-4 py-2 type-subhead font-medium ${tab === t ? "bg-surface-raised text-text shadow-[var(--shadow-1)] ring-1 ring-separator" : "text-text-secondary"}`}>
             {t === "upcoming" ? "Upcoming" : "Past"}
           </button>
         ))}

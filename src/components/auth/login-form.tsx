@@ -51,7 +51,7 @@ export function LoginForm() {
       {formError ? <p role="status" className="type-subhead text-danger">{formError}</p> : null}
       <Button type="submit" className="w-full" loading={isSubmitting}>Log in</Button>
       <p className="type-subhead text-text-secondary text-center">
-        No account yet? <Link href={`/register?next=${encodeURIComponent(next)}`} className="text-link">Sign up</Link>
+        No account yet? <Link href={`/register?next=${encodeURIComponent(next)}`} className="text-link underline underline-offset-2">Sign up</Link>
       </p>
     </form>
   );

@@ -54,7 +54,7 @@ export function RegisterForm() {
       {formError ? <p role="status" className="type-subhead text-danger">{formError}</p> : null}
       <Button type="submit" className="w-full" loading={isSubmitting}>Create account</Button>
       <p className="type-subhead text-text-secondary text-center">
-        Already have an account? <Link href={`/login?next=${encodeURIComponent(next)}`} className="text-link">Log in</Link>
+        Already have an account? <Link href={`/login?next=${encodeURIComponent(next)}`} className="text-link underline underline-offset-2">Log in</Link>
       </p>
     </form>
   );

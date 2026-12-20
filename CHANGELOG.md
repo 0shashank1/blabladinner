@@ -1,5 +1,12 @@
 # Changelog
 
+## Dark mode fixes
+- Set the document colour scheme from the active theme so native date, number, and scrollbar controls render dark in dark mode.
+- Gave text inputs and textareas a raised focus surface and added autofill colours that follow the active theme.
+- Replaced inverted active-tab styling with a raised surface and separator ring so selected tabs stay visible in both themes.
+- Removed MapLibre's default wrapper semantics from price markers, which were creating nested interactive controls in the accessibility tree.
+- Expanded axe e2e coverage to dark-mode routes and native input behaviour.
+
 ## Final acceptance
 - Fixed cascade layering so Tailwind colour utilities can override global element resets; primary buttons now meet 4.5:1 contrast.
 - Raised tertiary text contrast and changed inactive mobile tab labels to secondary text.

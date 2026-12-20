@@ -26,7 +26,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             className={[
               "min-h-9 rounded-pill px-4 text-[0.9375rem] font-medium transition-all duration-[var(--dur-fast)]",
-              selected ? "bg-surface text-text shadow-[var(--shadow-1)]" : "text-text-secondary hover:text-text",
+              selected ? "bg-surface-raised text-text shadow-[var(--shadow-1)] ring-1 ring-separator" : "text-text-secondary hover:text-text",
             ].join(" ")}
           >
             {option.label}

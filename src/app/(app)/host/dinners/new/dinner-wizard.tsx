@@ -300,7 +300,7 @@ function WizardContent({
                 type="button"
                 onClick={() => { if (i <= step) onStepChange(i); }}
                 disabled={i > step}
-                className={`flex w-full items-center gap-3 rounded-[var(--r-md)] px-3 py-2.5 text-left type-subhead ${i === step ? "bg-text text-bg" : i < step ? "text-text" : "text-text-tertiary"}`}
+                className={`flex w-full items-center gap-3 rounded-[var(--r-md)] px-3 py-2.5 text-left type-subhead ${i === step ? "bg-surface-raised text-text ring-1 ring-separator" : i < step ? "text-text" : "text-text-tertiary"}`}
               >
                 <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-current text-footnote">{i < step ? "✓" : i + 1}</span>
                 {label}

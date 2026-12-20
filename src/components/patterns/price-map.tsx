@@ -2,7 +2,7 @@
 
 import Map, { Layer, Marker, NavigationControl, Source } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { components } from "@/lib/api/schema";
 import { formatMoneyMinor } from "@/lib/format";
 
@@ -34,7 +34,16 @@ export function PriceMap({
   }, [center.lat, center.lng]);
   const [moved, setMoved] = useState(false);
   const [viewCenter, setViewCenter] = useState(safeCenter);
+  const markerObservers = useRef(new globalThis.Map<string, MutationObserver>());
   const styleUrl = process.env.NEXT_PUBLIC_MAP_STYLE_URL || "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
+
+  useEffect(() => {
+    const observers = markerObservers.current;
+    return () => {
+      for (const observer of observers.values()) observer.disconnect();
+      observers.clear();
+    };
+  }, []);
 
   const markers = useMemo(
     () =>
@@ -87,7 +96,30 @@ export function PriceMap({
           const active = hoveredId === id || selectedId === id;
           const price = d.pricePerSlot;
           return (
-            <Marker key={id} latitude={d.publicArea!.approximatePoint.latitude} longitude={d.publicArea!.approximatePoint.longitude} anchor="bottom">
+            <Marker
+              key={id}
+              latitude={d.publicArea!.approximatePoint.latitude}
+              longitude={d.publicArea!.approximatePoint.longitude}
+              anchor="bottom"
+              ref={(marker) => {
+                const previous = markerObservers.current.get(id);
+                previous?.disconnect();
+                if (!marker) {
+                  markerObservers.current.delete(id);
+                  return;
+                }
+                const element = marker.getElement();
+                const clearWrapperSemantics = () => {
+                  element.removeAttribute("role");
+                  element.removeAttribute("aria-label");
+                  element.style.cursor = "default";
+                };
+                clearWrapperSemantics();
+                const observer = new MutationObserver(clearWrapperSemantics);
+                observer.observe(element, { attributes: true, attributeFilter: ["role", "aria-label"] });
+                markerObservers.current.set(id, observer);
+              }}
+            >
               <button
                 type="button"
                 onMouseEnter={() => onHover?.(id)}
