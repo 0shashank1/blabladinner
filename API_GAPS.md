@@ -15,3 +15,8 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - **Refresh proxy limitation (live API):** OpenAPI refresh requires `Authorization: Bearer <token>` plus refresh token body. The frontend stores tokens in httpOnly cookies and proxies refresh server-side, but if the access token cookie is missing/expired the proxy cannot refresh and users must log in again. A backend cookie/session refresh endpoint would remove this limitation.
 - **No current-user endpoint:** OpenAPI has no `/me` identity endpoint; session UI relies on auth response payload (id/email/roles) and local mode state.
 - **Host onboarding profile:** `become-a-host` grants HOST role via API but there is no host-profile onboarding form contract beyond profile endpoints; full onboarding flow is deferred.
+
+## M2 discovery
+- **Search contract mismatch vs brief:** OpenAPI `searchDinners` supports `lat/lng/radiusKm/from/to/slots/maxPrice/dietary/minRating/sort(distance|startAt)` but does not include `cuisine` or `price` sort. UI keeps cuisine as a client-side filter on mock results and limits sort to distance/date.
+- **No total-count field:** Search response has `page.nextCursor` but no total count; UI shows count of loaded results.
+- **No "search this area" API semantics:** Map area search updates `lat/lng/radius` query params and refetches; backend behavior depends on designed endpoint implementation.

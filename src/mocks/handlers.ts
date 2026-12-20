@@ -1,10 +1,39 @@
 import { http, HttpResponse } from "msw";
+import { mockDinners } from "./fixtures/dinners";
+
+function num(v: string | null) {
+  if (v == null || v === "") return undefined;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : undefined;
+}
 
 export const handlers = [
-  http.get("/api/v1/dinners/search", () => {
+  http.get("*/api/v1/discovery/dinners", ({ request }) => {
+    const url = new URL(request.url);
+    const lat = num(url.searchParams.get("lat"));
+    const lng = num(url.searchParams.get("lng"));
+    const radiusKm = num(url.searchParams.get("radiusKm")) ?? 10;
+    const slots = num(url.searchParams.get("slots"));
+    const dietary = (url.searchParams.get("dietary") || "").split(",").map((s) => s.trim()).filter(Boolean);
+    const cuisine = (url.searchParams.get("cuisine") || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+    const maxPrice = num(url.searchParams.get("maxPrice"));
+    const minRating = num(url.searchParams.get("minRating"));
+
+    if (lat == null || lng == null) {
+      return HttpResponse.json({ title: "lat and lng are required", status: 400 }, { status: 400 });
+    }
+
+    let results = mockDinners.filter((d) => (d.distanceMeters ?? 0) <= radiusKm * 1000);
+    if (slots) results = results.filter((d) => (d.availableSlots ?? 0) >= slots);
+    if (dietary.length) results = results.filter((d) => dietary.every((tag) => (d.dietaryTags ?? []).includes(tag)));
+    if (cuisine.length) results = results.filter((d) => (d.cuisineTags ?? []).some((t) => cuisine.includes(t.toLowerCase())));
+    if (maxPrice != null) results = results.filter((d) => (d.pricePerSlot?.amount ?? 0) <= maxPrice);
+    if (minRating != null) results = results.filter((d) => (d.dinnerRating?.average ?? 0) >= minRating);
+
     return HttpResponse.json({
-      items: [],
-      nextCursor: null,
+      query: { point: { lat, lng }, radiusKm, requiredSlots: slots ?? 1, sort: url.searchParams.get("sort") ?? "distance" },
+      results,
+      page: { limit: 20, nextCursor: null },
     });
   }),
 ];

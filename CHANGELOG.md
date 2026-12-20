@@ -22,3 +22,9 @@
 - Added session provider/store, single-flight refresh client, and guarded app layout redirecting to `/login?next=...`.
 - Added shell: translucent sticky header, account menu, guest/host mode switch, theme toggle, mobile bottom tab bar.
 - Added `/login`, `/register`, `/bookings`, `/reviews`, `/account`, `/host`, `/become-a-host`, and placeholder `/search` routes.
+
+## M2 Discovery
+- Added home search pill with where/geocode suggestions, use-my-location, date and seats inputs.
+- Added `/search` page with URL-synced filters, list/map split, price pins, sort/radius/dietary/cuisine filters, and loading/empty/error states.
+- Added discovery API hook and MSW handlers/fixtures for `GET /api/v1/discovery/dinners` (contract-shaped mock results).
+- Added "Dinners near you" rail using saved/selected location (no permission prompt on load).

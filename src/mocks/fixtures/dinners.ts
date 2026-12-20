@@ -1,0 +1,51 @@
+import type { components } from "@/lib/api/schema";
+
+type Dinner = components["schemas"]["DinnerSearchResult"];
+
+export const mockDinners: Dinner[] = [
+  {
+    dinnerId: "11111111-1111-4111-8111-111111111111",
+    title: "Sunday Deccan feast",
+    distanceMeters: 1800,
+    publicArea: { locality: "Banjara Hills, Hyderabad", approximatePoint: { latitude: 17.4156, longitude: 78.4347 }, radiusMeters: 900 },
+    startAt: "2026-12-27T13:00:00Z",
+    timeZone: "Asia/Kolkata",
+    pricePerSlot: { amount: 120000, currency: "INR" },
+    availableSlots: 5,
+    bookingMode: "INSTANT",
+    cuisineTags: ["Hyderabadi"],
+    dietaryTags: ["halal"],
+    host: { hostId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", displayName: "Asha Rao", rating: { average: 4.8, count: 9 }, verified: true },
+    dinnerRating: { average: 4.8, count: 9 },
+  },
+  {
+    dinnerId: "22222222-2222-4222-8222-222222222222",
+    title: "Vegetarian Andhra supper",
+    distanceMeters: 3200,
+    publicArea: { locality: "Jubilee Hills, Hyderabad", approximatePoint: { latitude: 17.4325, longitude: 78.407 }, radiusMeters: 1200 },
+    startAt: "2026-12-28T14:30:00Z",
+    timeZone: "Asia/Kolkata",
+    pricePerSlot: { amount: 95000, currency: "INR" },
+    availableSlots: 2,
+    bookingMode: "REQUIRES_APPROVAL",
+    cuisineTags: ["South Indian"],
+    dietaryTags: ["vegetarian"],
+    host: { hostId: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", displayName: "Meera Iyer", rating: { average: 4.6, count: 14 }, verified: true },
+    dinnerRating: { average: 4.7, count: 11 },
+  },
+  {
+    dinnerId: "33333333-3333-4333-8333-333333333333",
+    title: "Millet and comfort bowls",
+    distanceMeters: 5400,
+    publicArea: { locality: "Madhapur, Hyderabad", approximatePoint: { latitude: 17.4483, longitude: 78.3915 }, radiusMeters: 1000 },
+    startAt: "2026-12-29T13:30:00Z",
+    timeZone: "Asia/Kolkata",
+    pricePerSlot: { amount: 80000, currency: "INR" },
+    availableSlots: 0,
+    bookingMode: "INSTANT",
+    cuisineTags: ["Home comfort"],
+    dietaryTags: ["vegan", "gluten_free"],
+    host: { hostId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", displayName: "Ravi Kumar", rating: { average: 4.5, count: 6 }, verified: false },
+    dinnerRating: { average: 4.5, count: 6 },
+  },
+];
