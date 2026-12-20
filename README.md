@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BlaBlaDinner frontend
 
-## Getting Started
+Web frontend for BlaBlaDinner, built with Next.js App Router + TypeScript.
 
-First, run the development server:
+## Status
+- **M0 foundation initialised**: design tokens, base UI primitives, typed OpenAPI client scaffolding, mock scaffold, test setup.
+- API contract source of truth: `openapi.yaml` (do not hand-edit generated types).
+
+## Setup
+
+This repo currently uses `bun` (`bun.lock` present). The product brief requested `pnpm`; use `pnpm` if available, otherwise `bun`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+bun run dev        # start dev server
+bun run build      # production build
+bun run lint       # eslint
+bun run typecheck  # tsc --noEmit
+bun run test       # vitest
+bun run e2e        # playwright
+bun run gen:api    # regenerate src/lib/api/schema.d.ts from openapi.yaml
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+See `.env.example`.
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_API_BASE_URL` - API base URL. Use `mock` for local mocked mode (MSW scaffold).
+- `NEXT_PUBLIC_MAP_STYLE_URL` - MapLibre style URL.
+- `NEXT_PUBLIC_GEOCODER_URL` - Geocoder base URL (Photon/Nominatim-compatible).
+- `NEXT_PUBLIC_SITE_URL` - Public site URL.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+- Generated API types: `src/lib/api/schema.d.ts` (regenerate with `bun run gen:api`).
+- Design direction and constraints: `blabladinner-frontend-agent-brief.md`.
+- Open decisions/gaps: `QUESTIONS.md`, `API_GAPS.md`.

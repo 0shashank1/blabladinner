@@ -1,0 +1,13 @@
+# Questions
+
+## Package manager
+- **Question:** The brief specifies `pnpm`, but this environment has `bun` installed (repo already uses `bun.lock` and `packageManager: bun@1.4.3`) and `pnpm` is not available.
+- **Default chosen:** Use `bun`/`bunx` commands for now and keep scripts runnable. Scripts are written to work with `bun run ...`; `pnpm` equivalents are documented in README. Switch to `pnpm` when available.
+
+## API base/auth shape
+- **Question:** The brief assumes a token mechanism that may support cookie-based refresh proxying. The current OpenAPI (`/api/v1/auth/login|register|refresh|logout`) uses bearer JWT + refresh token in JSON body (no cookie auth scheme).
+- **Default chosen:** Keep access token in memory and persist refresh token in an httpOnly SameSite cookie via Next.js route handlers that proxy auth calls. Route handlers will also store the access token server-side only for refresh coordination where needed; client uses in-memory access token.
+
+## Designed endpoints
+- **Question:** Most product endpoints (discovery, booking, reviews, dinner/menu full lifecycle) are marked `x-implementation-status: designed` in OpenAPI and return 404 on the live API today.
+- **Default chosen:** Generate types from the full OpenAPI and build UI against the contract. Use MSW mocks (from examples/shapes) for local development so flows are runnable.

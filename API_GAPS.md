@@ -1,0 +1,12 @@
+# API gaps
+
+This file records places where the UI needs something the API/OpenAPI does not currently provide. `openapi.yaml` remains the source of truth.
+
+## M0 foundation
+- **Most product flows are designed-only:** Discovery, dinner detail/quote/booking, host dinner/menu full lifecycle beyond create-menu, reviews, and admin moderation endpoints are marked `x-implementation-status: designed` in OpenAPI. The UI will be built against these contracts and mocked locally; live backend will return 404 until implemented.
+- **No image upload/media endpoint:** Dinner/menu/host images are referenced by UI needs but OpenAPI has no upload or media URL contract. UI will use neutral placeholders / optional URL fields only where schema allows.
+- **No "similar dinners" endpoint:** `SOLD_OUT` handling asks to show similar dinners; no endpoint exists. UI will link back to search with same area/filters.
+- **No notifications endpoint:** Brief notes no emails/notifications; no in-app notification API either. Status is shown in bookings pages only.
+- **Search/filter schema details:** The designed search operation exists, but exact query param names for some filters (dietary/cuisine/minRating/sort cursor shape) must be confirmed against generated schema during M2. UI will follow generated OpenAPI types.
+- **Quote endpoint identity:** Brief references "quote operation" for price breakdown; exact operationId/shape will be taken from generated schema during M3. If absent, UI will show a clear "Price breakdown unavailable" state and record gap.
+- **Review edit window:** OpenAPI must confirm whether review editing is supported within 48h. UI will only show editable state when API supports it.
