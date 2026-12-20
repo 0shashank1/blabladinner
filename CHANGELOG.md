@@ -45,3 +45,8 @@
 - Host can create menu drafts, activate menus, create dinner drafts from active menu, and publish/close/cancel dinners (mock/proxy-backed).
 - Host can approve/reject pending booking requests from dashboard.
 - Added mock/proxy routes for menus, host profile, host dinners, dinner actions, and booking approve/reject.
+
+## M5 Host surface (completed)
+- Completed host dashboard flows: multi-step dinner draft wizard, menu section/item CRUD + reorder + activate/archive, host profile edit/save, and booking approve/decline list.
+- Added mock/proxy API routes for menu section/item/reorder/archive, host booking list, and dinner PATCH/detail.
+- Added focused tests for API error mapping and host menu store behavior.

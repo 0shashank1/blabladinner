@@ -37,3 +37,8 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - **Host booking list contract:** no explicit "list bookings for host" endpoint was wired; dashboard currently reuses `/api/v1/bookings` mock list for demo.
 - **Menu editor depth:** dashboard supports create+activate basics; full section/item CRUD/reorder editor UI is still minimal and should be expanded against OpenAPI menu operations.
 - **Dinner wizard depth:** create uses sensible defaults from active menu (not full multi-step wizard yet).
+
+## M5 completion notes
+- Host booking list uses `/api/v1/bookings/host` mock route (fallback to bookings list when live); OpenAPI has no dedicated host-bookings endpoint.
+- Menu update/clone endpoints exist in OpenAPI but UI currently covers create/section+item CRUD/reorder/activate/archive (sufficient for host flow).
+- Dinner wizard creates drafts via OpenAPI draft schema; publish checklist is basic (active menu + required fields) and relies on backend validation for full parity.

@@ -1,5 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { mockDinners } from "./fixtures/dinners";
+import { menuStore, dinnerStore } from "./host-store";
+import { listBookings } from "./booking-store";
 
 function num(v: string | null) {
   if (v == null || v === "") return undefined;
@@ -36,4 +38,25 @@ export const handlers = [
       page: { limit: 20, nextCursor: null },
     });
   }),
+  http.get("*/api/v1/menus", () => HttpResponse.json({ items: menuStore, page: { limit: 20, nextCursor: null } })),
+  http.post("*/api/v1/menus", async ({ request }) => {
+    const body = await request.json() as Record<string, unknown>;
+    const sections = Array.isArray(body.sections) ? (body.sections as Record<string, unknown>[]) : [];
+    const menu = {
+      id: crypto.randomUUID(), hostId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", status: "DRAFT", version: 1, ...body,
+      sections: sections.map((s, si) => {
+        const items = Array.isArray(s.items) ? (s.items as Record<string, unknown>[]) : [];
+        return { id: crypto.randomUUID(), displayOrder: si + 1, ...s, items: items.map((it, ii) => ({ id: crypto.randomUUID(), displayOrder: ii + 1, dietaryTags: [], allergens: [], ...it })) };
+      }),
+    };
+    menuStore.unshift(menu as never);
+    return HttpResponse.json(menu);
+  }),
+  http.post("*/api/v1/menus/:menuId/activate", ({ params }) => {
+    const menu = menuStore.find((m) => m.id === params.menuId);
+    if (!menu) return HttpResponse.json({ title: "Menu not found", status: 404 }, { status: 404 });
+    menu.status = "ACTIVE"; return HttpResponse.json(menu);
+  }),
+  http.get("*/api/v1/dinners/mine", () => HttpResponse.json({ items: dinnerStore, page: { limit: 20, nextCursor: null } })),
+  http.get("*/api/v1/bookings/host", () => HttpResponse.json({ items: listBookings(), page: { limit: 20, nextCursor: null } })),
 ];

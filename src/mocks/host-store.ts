@@ -1,7 +1,7 @@
 import type { components } from "@/lib/api/schema";
 
-type Menu = components["schemas"]["MenuResponseV1"];
-type Dinner = components["schemas"]["DinnerResponse"];
+export type Menu = components["schemas"]["MenuResponseV1"];
+export type Dinner = components["schemas"]["DinnerResponse"];
 
 const g = globalThis as unknown as { __bbdMenus?: Menu[]; __bbdHostDinners?: Dinner[]; __bbdHostProfile?: components["schemas"]["HostProfileResponse"] | null };
 export const menuStore = g.__bbdMenus ?? (g.__bbdMenus = [
@@ -21,3 +21,10 @@ export const menuStore = g.__bbdMenus ?? (g.__bbdMenus = [
 export const dinnerStore = g.__bbdHostDinners ?? (g.__bbdHostDinners = []);
 export function getHostProfile() { return g.__bbdHostProfile ?? null; }
 export function setHostProfile(p: components["schemas"]["HostProfileResponse"]) { g.__bbdHostProfile = p; return p; }
+
+export function getMenu(id: string) { return menuStore.find((m) => m.id === id) ?? null; }
+export function upsertMenu(menu: Menu) {
+  const i = menuStore.findIndex((m) => m.id === menu.id);
+  if (i >= 0) menuStore[i] = menu; else menuStore.unshift(menu);
+  return menu;
+}
