@@ -25,3 +25,13 @@
 - **Default chosen:** Show it for confirmed bookings and let the API enforce timing and eligibility, since `BookingResponse` has no eligibility flag.
 - **Question:** Should a published host-created dinner appear immediately in discovery?
 - **Default chosen:** Yes. Local mocks add it to discovery results from `publicArea`; live behaviour depends on backend indexing.
+
+## M7
+- **Question:** Which subjects should a guest review, and which should a host review?
+- **Default chosen:** Guests review Dinner, Host, and Menu in one sheet; hosts review the Guest. This follows the brief and `ReviewSubjectType`.
+- **Question:** How long should a submitted review stay editable?
+- **Default chosen:** 48 hours from `createdAt`, shown as **Edit review**; the API still decides whether the edit is accepted.
+- **Question:** Who may reply to a review?
+- **Default chosen:** The subject owner. Locally, hosts can reply to dinner/host/menu reviews and guests can reply to reviews about them; the API enforces real ownership.
+- **Question:** How should review deadlines be shown?
+- **Default chosen:** Use `reviewWindow.closesAt` and show **Review by 24 Jan**, with expired slots marked **Expired**.

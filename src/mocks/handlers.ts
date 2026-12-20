@@ -13,6 +13,7 @@ import {
   upsertMenu,
 } from "./host-store";
 import { getBooking, listBookings, saveBooking } from "./booking-store";
+import { addReply, editReview, getReview, listMyReviewOpportunities, listReviews, ratingSummary, reportReview, submitReview } from "./review-store";
 import type { components } from "@/lib/api/schema";
 
 type Menu = components["schemas"]["MenuResponseV1"];
@@ -395,4 +396,83 @@ export const handlers = [
     saveBooking(booking as Booking);
     return HttpResponse.json(booking);
   }),
+
+  http.get("*/api/v1/me/review-opportunities", () => {
+    return HttpResponse.json({ items: listMyReviewOpportunities() });
+  }),
+
+  http.get("*/api/v1/reviews", ({ request }) => {
+    const url = new URL(request.url);
+    const subjectType = url.searchParams.get("subjectType");
+    const subjectId = url.searchParams.get("subjectId");
+    const status = url.searchParams.get("status");
+    return HttpResponse.json({ items: listReviews(subjectType, subjectId, status), page: { limit: 20, nextCursor: null } });
+  }),
+
+  http.post("*/api/v1/reviews", async ({ request }) => {
+    const body = record(await request.json().catch(() => ({})));
+    const subject = record(body.subject);
+    if (typeof body.bookingId !== "string" || typeof subject.type !== "string" || typeof subject.id !== "string" || typeof body.overall !== "number" || typeof body.body !== "string") {
+      return problem("Invalid review payload");
+    }
+    if (body.overall < 1 || body.overall > 5) return problem("Overall score must be between 1 and 5");
+    if (body.body.length > 2000) return problem("Review body must be 2000 characters or fewer");
+
+    const result = submitReview({
+      bookingId: body.bookingId,
+      ...(typeof body.slotId === "string" ? { slotId: body.slotId } : {}),
+      subject: { type: subject.type as components["schemas"]["ReviewSubjectType"], id: subject.id },
+      overall: body.overall,
+      ...(Array.isArray(body.criteria) ? { criteria: body.criteria as components["schemas"]["CriterionScore"][] } : {}),
+      ...(typeof body.title === "string" ? { title: body.title } : {}),
+      body: body.body,
+    });
+    if ("error" in result) {
+      return HttpResponse.json({ title: result.error.title, status: result.error.status, code: result.error.code }, { status: result.error.status });
+    }
+    return HttpResponse.json(result, { status: 201 });
+  }),
+
+  http.get("*/api/v1/reviews/:id", ({ params }) => {
+    const review = getReview(String(params.id));
+    return review ? HttpResponse.json(review) : problem("Review not found", 404);
+  }),
+
+  http.put("*/api/v1/reviews/:id", async ({ request, params }) => {
+    const body = record(await request.json().catch(() => ({})));
+    if (typeof body.overall !== "number" || typeof body.body !== "string") return problem("Invalid review payload");
+    if (body.overall < 1 || body.overall > 5) return problem("Overall score must be between 1 and 5");
+    if (body.body.length > 2000) return problem("Review body must be 2000 characters or fewer");
+    const review = editReview(String(params.id), {
+      overall: body.overall,
+      ...(Array.isArray(body.criteria) ? { criteria: body.criteria as components["schemas"]["CriterionScore"][] } : {}),
+      ...(typeof body.title === "string" ? { title: body.title } : {}),
+      body: body.body,
+    });
+    return review ? HttpResponse.json(review) : problem("Review not found", 404);
+  }),
+
+  http.post("*/api/v1/reviews/:id/reply", async ({ request, params }) => {
+    const body = record(await request.json().catch(() => ({})));
+    if (typeof body.body !== "string" || !body.body.trim()) return problem("Reply body is required");
+    if (body.body.length > 2000) return problem("Reply body must be 2000 characters or fewer");
+    const review = addReply(String(params.id), body.body);
+    return review ? HttpResponse.json(review) : problem("Review not found", 404);
+  }),
+
+  http.post("*/api/v1/reviews/:id/report", async ({ request, params }) => {
+    const body = record(await request.json().catch(() => ({})));
+    if (typeof body.reason !== "string" || !body.reason.trim()) return problem("Report reason is required");
+    const result = reportReview(String(params.id), body.reason);
+    return result ? HttpResponse.json(result) : problem("Review not found", 404);
+  }),
+
+  http.get("*/api/v1/ratings/:subjectType/:subjectId", ({ params }) => {
+    const subjectType = String(params.subjectType);
+    if (subjectType !== "DINNER" && subjectType !== "HOST" && subjectType !== "MENU" && subjectType !== "GUEST") {
+      return problem("Invalid subject type");
+    }
+    return HttpResponse.json(ratingSummary(subjectType, String(params.subjectId)));
+  }),
 ];
+

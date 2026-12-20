@@ -50,3 +50,11 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - **Host bookings list:** `/api/v1/dinners/{id}/bookings` is contract-defined; the cross-dinner host list still relies on the local `/api/v1/bookings/host` mock route because OpenAPI has no host-wide bookings operation.
 - **No-show timing:** The UI exposes **Record no-show** for confirmed bookings and lets the API decide whether the booking has started; no explicit eligibility field exists in `BookingResponse`.
 - **Public search for host-created dinners:** Local mocks synthesize `DinnerSearchResult` entries from published host dinners. Live discovery must return them from the backend; no separate publish-to-index operation exists.
+
+## M7 reviews and ratings
+- **Designed review endpoints:** All review opportunity, review, reply, report, and rating endpoints are marked `x-implementation-status: designed`; local mock/proxy routes keep the flows runnable, but the live backend may return 404.
+- **Review opportunities:** `ReviewOpportunity` has no dinner title, guest identity, or explicit reviewer filter. Local mocks derive slots from completed bookings and session identities; live clients must rely on the backend to return only the current user's slots.
+- **Edit window:** `ReviewResponse` has `createdAt` and `version` but no `editableUntil` flag. The UI treats a review as editable for 48 hours after `createdAt`; the API remains authoritative and rejects late edits.
+- **Reply permission:** `ReviewResponse` does not identify the subject owner. The UI infers reply permission from the current role and subject type; the API must enforce actual ownership.
+- **Report reasons:** `ReportReviewRequest.reason` is free text with no enum. The UI sends an optional reason captured in a sheet.
+- **Guest rating:** There is no public guest-profile route. The account page uses the session user id as the `GUEST` subject id for `getRatingSummary` and reviews.

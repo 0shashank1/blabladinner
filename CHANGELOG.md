@@ -60,3 +60,12 @@
 - Added mock/proxy routes and MSW handlers for dinner draft updates, publish/close/reopen/complete/cancel, dinner bookings, menu clone/editor operations, host profile, booking decisions, and no-show.
 - Published host dinners now appear in local discovery/search results; quotes for host-created dinners come from the same quote contract.
 - Added focused tests for menu cloning, dinner version updates, and published-dinner search visibility.
+
+## M7 Reviews and ratings
+- Added `/reviews` with open guest and host review opportunities, deadlines, subject chips, and submit/view actions.
+- Added a review sheet with Dinner, Host, and Menu tabs for guests and a Guest tab for hosts, plus star radio input with arrow-key support, labelled ratings, optional criterion rows, title, and a 2000-character counter.
+- Added edit state for 48 hours after submit, replies for the subject owner, and **Report** in each review's overflow menu.
+- Added a reusable `RatingSummary` and display it on dinner details, host profiles, and the account/guest profile.
+- Added host profile pages at `/hosts/[hostId]` with ratings and guest reviews.
+- Added mock/proxy routes and MSW handlers for review opportunities, review list/submit/edit/reply/report, and rating summaries.
+- Added focused tests for star keyboard navigation and review store behaviour.

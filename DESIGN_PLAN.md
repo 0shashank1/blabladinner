@@ -107,6 +107,17 @@ Deccan home feast                               [Draft] [Activate]
 Footnote: published dinners keep the menu they were published with.
 ```
 
+### Reviews sheet
+```text
+Review by 24 Jan                                [Dinner][Host][Menu]
+Overall rating   ☆ ☆ ☆ ☆ ☆   Good
+Food             ☆ ☆ ☆ ☆ ☆
+[Title]
+[What stood out?]                                        12/2000
+[ Submit review ]                                       [ Cancel ]
+```
+Reviewer-specific tabs matter here: a guest judges three separate parts of the evening, while a host judges one guest. Star labels sit next to the control instead of using colour, and the deadline stays visible in the sheet footer. This is not a generic star form: it maps the multi-party dinner contract into one compact sheet.
+
 ## Motion/material decisions
 - Translucent sticky header/tab bar with blur + hairline on scroll.
 - Bottom sheets on mobile for filters/booking/reviews; centered modal on desktop.

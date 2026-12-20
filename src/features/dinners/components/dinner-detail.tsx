@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Star, MapPin, ShieldCheck } from "lucide-react";
+import { MapPin, ShieldCheck } from "lucide-react";
 import type { components } from "@/lib/api/schema";
 import { formatDinnerDateTime, formatMoneyMinor } from "@/lib/format";
 import { BookingCard } from "@/features/booking/components/booking-card";
 import { PriceMap } from "@/components/patterns/price-map";
+import { RatingSummary } from "@/components/patterns/rating-summary";
+import { ReviewList } from "@/features/reviews/components/review-list";
 
 type Dinner = components["schemas"]["DinnerDetailsResponse"];
 type Menu = components["schemas"]["MenuResponseV1"] | null;
@@ -23,12 +25,8 @@ export function DinnerDetail({ dinner, menu, host, initialSeats }: { dinner: Din
         <p className="type-subhead text-text-secondary">{area ?? "Neighbourhood shared after confirmation"}</p>
         <h1 className="type-title-1 text-text mt-2 text-balance">{dinner.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 type-subhead text-text-secondary">
-          {dinner.rating?.average ? (
-            <span className="inline-flex items-center gap-1 text-text">
-              <Star className="size-4 fill-current" strokeWidth={1.5} aria-hidden />
-              <span className="tabular-nums font-medium">{dinner.rating.average.toFixed(1)}</span>
-              <span className="text-text-secondary">({dinner.rating.count ?? 0})</span>
-            </span>
+          {dinner.rating?.average || dinner.dinnerRating?.average ? (
+            <RatingSummary summary={dinner.rating ?? dinner.dinnerRating} label="Dinner rating" />
           ) : null}
           {when ? <span>{when}</span> : null}
           {price ? <span><span className="text-text font-medium tabular-nums">{formatMoneyMinor(price.amount, price.currency)}</span> per seat</span> : null}
@@ -121,9 +119,14 @@ export function DinnerDetail({ dinner, menu, host, initialSeats }: { dinner: Din
                 </div>
               </div>
               {host?.bio ? <p className="type-body text-text-secondary mt-4">{host.bio}</p> : null}
+              {host?.rating || dinner.host?.rating ? (
+                <div className="mt-4"><RatingSummary summary={host?.rating ?? dinner.host?.rating} label="Host rating" /></div>
+              ) : null}
               {host?.hostId ? <Link href={`/hosts/${host.hostId}`} className="inline-block mt-4 type-subhead text-link">View host profile</Link> : null}
             </div>
           </section>
+
+          {dinner.dinnerId ? <ReviewList subjectType="DINNER" subjectId={dinner.dinnerId} title="Guest reviews" limit={4} /> : null}
         </div>
 
         <div className="lg:sticky lg:top-24 h-fit">
