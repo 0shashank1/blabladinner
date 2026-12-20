@@ -39,3 +39,9 @@
 - Handles booking errors with user-facing messages (price changed refresh/reconfirm, sold out, closed, slots out of range, auth/conflict).
 - Added bookings list (`/bookings` upcoming/past) and booking detail (`/bookings/[id]`) with status messaging, stored bill, cancellation action, and REQUESTED polling (1s/2s/3s, ~20s cap).
 - Added mock/proxy API routes for bookings (create/list/detail/cancel) and in-memory mock booking store for local dev.
+
+## M5 Host surface (initial)
+- Added host-only dashboard guard/layout and dashboard tabs (Dinners, Bookings, Menus, Profile).
+- Host can create menu drafts, activate menus, create dinner drafts from active menu, and publish/close/cancel dinners (mock/proxy-backed).
+- Host can approve/reject pending booking requests from dashboard.
+- Added mock/proxy routes for menus, host profile, host dinners, dinner actions, and booking approve/reject.

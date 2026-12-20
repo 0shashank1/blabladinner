@@ -31,3 +31,9 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - **Booking poll semantics:** UI polls `getBooking` after create while status is `REQUESTED` (1s/2s/3s, capped ~20s) then shows timeout guidance; real backend may differ.
 - **Address/access notes:** only shown as placeholder after confirmation because OpenAPI booking response has no explicit address/access-note fields.
 - **Price-changed reconfirmation:** handled on reserve submit by refetching quote and requiring a new confirm attempt (new idempotency key); no M4 UI for editing seats on reserve page yet.
+
+## M5 host
+- **Designed host/menu/dinner endpoints:** many host operations are designed-only in OpenAPI; local mock/proxy routes were added for menus, dinner create/list/actions, host profile, and booking approve/reject.
+- **Host booking list contract:** no explicit "list bookings for host" endpoint was wired; dashboard currently reuses `/api/v1/bookings` mock list for demo.
+- **Menu editor depth:** dashboard supports create+activate basics; full section/item CRUD/reorder editor UI is still minimal and should be expanded against OpenAPI menu operations.
+- **Dinner wizard depth:** create uses sensible defaults from active menu (not full multi-step wizard yet).
