@@ -15,3 +15,13 @@
 ## M1
 - **Question:** Live refresh endpoint requires bearer access token and refresh token. How should browser refresh work when access token is expired/missing?
 - **Default chosen:** Store access+refresh tokens in httpOnly cookies and proxy refresh from a Next.js route handler; if access token cookie is unavailable, clear session and require login.
+
+## M6
+- **Question:** How often should the dinner wizard autosave, and should partial steps be persisted?
+- **Default chosen:** Debounce valid step data by 800 ms after a draft exists. Incomplete fields are not sent until the host chooses **Save and continue**; this avoids validation noise on every keystroke.
+- **Question:** Can a host change the assigned menu or title after creating the draft?
+- **Default chosen:** No. OpenAPI has no operation for either; the UI locks the title and menu after draft creation and suggests recreating the dinner if a different menu is needed.
+- **Question:** When should **Record no-show** be available?
+- **Default chosen:** Show it for confirmed bookings and let the API enforce timing and eligibility, since `BookingResponse` has no eligibility flag.
+- **Question:** Should a published host-created dinner appear immediately in discovery?
+- **Default chosen:** Yes. Local mocks add it to discovery results from `publicArea`; live behaviour depends on backend indexing.

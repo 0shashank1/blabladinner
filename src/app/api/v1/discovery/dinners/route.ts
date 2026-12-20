@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { mockDinners } from "@/mocks/fixtures/dinners";
+import { publishedDinnersAsSearchResults } from "@/mocks/host-store";
 
 function num(v: string | null) {
   if (v == null || v === "") return undefined;
@@ -32,7 +33,8 @@ export async function GET(request: Request) {
     return NextResponse.json({ title: "lat and lng are required", status: 400 }, { status: 400 });
   }
 
-  let results = mockDinners.filter((d) => (d.distanceMeters ?? 0) <= radiusKm * 1000);
+  const hostResults = publishedDinnersAsSearchResults({ latitude: lat, longitude: lng });
+  let results = [...mockDinners, ...hostResults].filter((d) => (d.distanceMeters ?? 0) <= radiusKm * 1000);
   if (slots) results = results.filter((d) => (d.availableSlots ?? 0) >= slots);
   if (dietary.length) results = results.filter((d) => dietary.every((tag) => (d.dietaryTags ?? []).includes(tag)));
   if (cuisine.length) results = results.filter((d) => (d.cuisineTags ?? []).some((t) => cuisine.includes(t.toLowerCase())));

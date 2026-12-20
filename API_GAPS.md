@@ -42,3 +42,11 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - Host booking list uses `/api/v1/bookings/host` mock route (fallback to bookings list when live); OpenAPI has no dedicated host-bookings endpoint.
 - Menu update/clone endpoints exist in OpenAPI but UI currently covers create/section+item CRUD/reorder/activate/archive (sufficient for host flow).
 - Dinner wizard creates drafts via OpenAPI draft schema; publish checklist is basic (active menu + required fields) and relies on backend validation for full parity.
+
+## M6 host dinners
+- **No dinner title/schedule/menu edit operation beyond setters:** The assigned menu and title are fixed once a draft exists. The wizard locks the title after draft creation and documents the limitation in the UI.
+- **Autosave uses existing setters:** There is no dedicated autosave or draft-patch endpoint. The wizard debounces writes to `setDinnerVenue`, `setDinnerSchedule`, `setDinnerCapacityAndPrice`, and `setDinnerPolicies` after a draft exists.
+- **Menu changes after draft creation:** OpenAPI has no operation to swap a dinner's menu, so the wizard cannot change menu after the draft is created; hosts must cancel and recreate the dinner.
+- **Host bookings list:** `/api/v1/dinners/{id}/bookings` is contract-defined; the cross-dinner host list still relies on the local `/api/v1/bookings/host` mock route because OpenAPI has no host-wide bookings operation.
+- **No-show timing:** The UI exposes **Record no-show** for confirmed bookings and lets the API decide whether the booking has started; no explicit eligibility field exists in `BookingResponse`.
+- **Public search for host-created dinners:** Local mocks synthesize `DinnerSearchResult` entries from published host dinners. Live discovery must return them from the backend; no separate publish-to-index operation exists.

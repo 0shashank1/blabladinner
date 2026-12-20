@@ -50,3 +50,13 @@
 - Completed host dashboard flows: multi-step dinner draft wizard, menu section/item CRUD + reorder + activate/archive, host profile edit/save, and booking approve/decline list.
 - Added mock/proxy API routes for menu section/item/reorder/archive, host booking list, and dinner PATCH/detail.
 - Added focused tests for API error mapping and host menu store behavior.
+
+## M6 Host dinners
+- Added `/host/dinners` list with status filters and seat usage, plus links into the draft wizard and manage pages.
+- Completed `/host/dinners/new` wizard: active-menu preview, details, draggable venue pin with neighbourhood-only public area, schedule, seats and price with API quote preview, rules, review, publish success, and debounced autosave after a draft exists.
+- Added `/host/dinners/[id]` manage page with Overview, Reservations, and Details tabs; seat usage, attendee/dietary notes, approve/decline with reason, no-show, close/reopen booking, complete, and cancel confirmation.
+- Completed `/host/menus/[id]` editor with drag-and-drop and keyboard reorder, course/dish CRUD, dietary/allergen/spice chips, limits, unique names, activate gating, archive, and clone.
+- Extended `become-a-host` with host profile onboarding after the role is granted.
+- Added mock/proxy routes and MSW handlers for dinner draft updates, publish/close/reopen/complete/cancel, dinner bookings, menu clone/editor operations, host profile, booking decisions, and no-show.
+- Published host dinners now appear in local discovery/search results; quotes for host-created dinners come from the same quote contract.
+- Added focused tests for menu cloning, dinner version updates, and published-dinner search visibility.
