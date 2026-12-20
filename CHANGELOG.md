@@ -28,3 +28,8 @@
 - Added `/search` page with URL-synced filters, list/map split, price pins, sort/radius/dietary/cuisine filters, and loading/empty/error states.
 - Added discovery API hook and MSW handlers/fixtures for `GET /api/v1/discovery/dinners` (contract-shaped mock results).
 - Added "Dinners near you" rail using saved/selected location (no permission prompt on load).
+
+## M3 Dinner detail and price breakdown
+- Added server-rendered dinner detail route (`/dinners/[dinnerId]`) with menu, host card, approximate-area map, and metadata.
+- Added live quote-driven booking card: seat stepper, debounced quote fetch, API-rendered bill lines/total, loading/error states, and booking CTA states (signed out/sold out/closed/own dinner/approval mode).
+- Added mock/proxy API routes for dinner details, menus, host profiles, and booking quotes (contract-shaped).

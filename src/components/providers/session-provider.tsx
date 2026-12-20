@@ -25,6 +25,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate client-only preference after mount to avoid SSR mismatch
       setModeState(stored);
     }
+    const hasRefresh = document.cookie.includes("bbd_refresh_exp=");
+    if (!hasRefresh) {
+      setLoading(false);
+      return;
+    }
     void refreshSession().finally(() => setLoading(false));
   }, []);
 

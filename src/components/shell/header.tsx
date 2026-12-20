@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Moon, Sun, UserRound } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { useSession } from "@/components/providers/session-provider";
 import { logout } from "@/lib/auth/client";
@@ -11,10 +12,13 @@ import { copy } from "@/content/copy";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 
+const emptySubscribe = () => () => {};
+
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const { session, mode, setMode } = useSession();
 
   const onLogout = async () => {
@@ -46,8 +50,8 @@ export function Header() {
 
           <IconButton
             label="Toggle theme"
-            icon={theme === "dark" ? <Sun className="size-5" strokeWidth={1.5} /> : <Moon className="size-5" strokeWidth={1.5} />}
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            icon={mounted && resolvedTheme === "dark" ? <Sun className="size-5" strokeWidth={1.5} /> : <Moon className="size-5" strokeWidth={1.5} />}
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
           />
 
           <DropdownMenu.Root>

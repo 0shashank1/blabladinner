@@ -20,3 +20,8 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - **Search contract mismatch vs brief:** OpenAPI `searchDinners` supports `lat/lng/radiusKm/from/to/slots/maxPrice/dietary/minRating/sort(distance|startAt)` but does not include `cuisine` or `price` sort. UI keeps cuisine as a client-side filter on mock results and limits sort to distance/date.
 - **No total-count field:** Search response has `page.nextCursor` but no total count; UI shows count of loaded results.
 - **No "search this area" API semantics:** Map area search updates `lat/lng/radius` query params and refetches; backend behavior depends on designed endpoint implementation.
+
+## M3 dinner detail
+- **Menu/host availability:** Dinner detail depends on designed endpoints (`getDinnerDetails`, `getMenu`, `getHostPublicProfile`, `getBookingQuote`). Mock/proxy routes were added for local dev; live backend may return 404 until implemented.
+- **Price-change confirmation flow:** Quote is displayed from API, but full M4 reserve-time `PRICE_CHANGED` re-confirmation flow is not implemented yet.
+- **Dinner status field:** `DinnerDetailsResponse` schema does not expose an explicit status field; booking-closed state is inferred from `bookingClosesAt`/availability.
