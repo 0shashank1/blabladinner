@@ -1,5 +1,11 @@
 # Changelog
 
+## Final acceptance
+- Fixed cascade layering so Tailwind colour utilities can override global element resets; primary buttons now meet 4.5:1 contrast.
+- Raised tertiary text contrast and changed inactive mobile tab labels to secondary text.
+- Added `allowedDevOrigins` for Playwright and rendered the host layout segment to clear Next.js dev warnings.
+- Playwright mobile project now uses Chromium emulation; all eight axe and skip-link e2e checks pass.
+
 ## M8 Profile, admin, and polish
 - Added guest and host profile forms on `/account` using the live profile operations, plus a separate `/account/security` screen.
 - Added **Sign out everywhere**; password change and active session listing are documented as API gaps because no matching operations exist.

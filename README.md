@@ -61,7 +61,7 @@ Exact venue addresses are never shown before booking confirmation. Prices come f
 
 ## Accessibility and quality
 
-Keyboard operation, visible focus rings, semantic landmarks, aria-live status updates, reduced-motion replacements, and a skip link are part of the UI baseline. Run `bun run e2e` for axe-assisted checks before release. Lighthouse targets are 90+ for Performance, Accessibility, Best Practices, and SEO on the home, search, and dinner detail pages.
+Keyboard operation, visible focus rings, semantic landmarks, aria-live status updates, reduced-motion replacements, and a skip link are part of the UI baseline. `bun run e2e` runs axe-assisted checks on Chromium desktop and mobile emulation. Lighthouse targets are 90+ for Performance, Accessibility, Best Practices, and SEO on the home, search, and dinner detail pages.
 
 ## Deployment
 

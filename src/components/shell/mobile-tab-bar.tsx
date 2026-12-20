@@ -25,7 +25,7 @@ export function MobileTabBar() {
         {items.map((item) => {
           const Icon = item.icon;
           return (
-            <Link key={item.label} href={item.href} className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-1 ${item.active ? "text-text" : "text-text-tertiary"}`}>
+            <Link key={item.label} href={item.href} className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-1 ${item.active ? "text-text" : "text-text-secondary"}`}>
               <Icon className="size-5" strokeWidth={1.5} />
               <span className="text-[11px] font-medium tracking-[-0.01em]">{item.label}</span>
             </Link>
