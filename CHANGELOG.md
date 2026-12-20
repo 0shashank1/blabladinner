@@ -10,3 +10,9 @@
 
 ## Notes
 - Environment uses `bun` (pnpm not installed). Scripts are runnable via `bun run ...`.
+
+## M0 Foundation (completed)
+- Wired MSW browser worker bootstrap (starts only when `NEXT_PUBLIC_API_BASE_URL=mock`).
+- Added `public/mockServiceWorker.js` via `msw init`.
+- Added base UI primitives: icon button, rating, UI index export.
+- Added Prettier config and env example tracking.

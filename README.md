@@ -13,6 +13,8 @@ This repo currently uses `bun` (`bun.lock` present). The product brief requested
 ```bash
 bun install
 cp .env.example .env.local
+# optional: run with mocks
+# set NEXT_PUBLIC_API_BASE_URL=mock in .env.local
 ```
 
 ## Scripts
