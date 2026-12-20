@@ -25,3 +25,9 @@ This file records places where the UI needs something the API/OpenAPI does not c
 - **Menu/host availability:** Dinner detail depends on designed endpoints (`getDinnerDetails`, `getMenu`, `getHostPublicProfile`, `getBookingQuote`). Mock/proxy routes were added for local dev; live backend may return 404 until implemented.
 - **Price-change confirmation flow:** Quote is displayed from API, but full M4 reserve-time `PRICE_CHANGED` re-confirmation flow is not implemented yet.
 - **Dinner status field:** `DinnerDetailsResponse` schema does not expose an explicit status field; booking-closed state is inferred from `bookingClosesAt`/availability.
+
+## M4 booking
+- **Designed booking endpoints:** `requestBooking`, `listMyBookings`, `getBooking`, `cancelBookingByGuest` are contract-defined but marked designed; local mock/proxy routes added for dev.
+- **Booking poll semantics:** UI polls `getBooking` after create while status is `REQUESTED` (1s/2s/3s, capped ~20s) then shows timeout guidance; real backend may differ.
+- **Address/access notes:** only shown as placeholder after confirmation because OpenAPI booking response has no explicit address/access-note fields.
+- **Price-changed reconfirmation:** handled on reserve submit by refetching quote and requiring a new confirm attempt (new idempotency key); no M4 UI for editing seats on reserve page yet.

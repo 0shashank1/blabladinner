@@ -33,3 +33,9 @@
 - Added server-rendered dinner detail route (`/dinners/[dinnerId]`) with menu, host card, approximate-area map, and metadata.
 - Added live quote-driven booking card: seat stepper, debounced quote fetch, API-rendered bill lines/total, loading/error states, and booking CTA states (signed out/sold out/closed/own dinner/approval mode).
 - Added mock/proxy API routes for dinner details, menus, host profiles, and booking quotes (contract-shaped).
+
+## M4 Booking
+- Added reserve flow (`/dinners/[id]/reserve`): review dinner/seats, live quote-driven price breakdown, attendees/note, and booking creation with per-attempt idempotency key.
+- Handles booking errors with user-facing messages (price changed refresh/reconfirm, sold out, closed, slots out of range, auth/conflict).
+- Added bookings list (`/bookings` upcoming/past) and booking detail (`/bookings/[id]`) with status messaging, stored bill, cancellation action, and REQUESTED polling (1s/2s/3s, ~20s cap).
+- Added mock/proxy API routes for bookings (create/list/detail/cancel) and in-memory mock booking store for local dev.
